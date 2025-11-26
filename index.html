@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Research Kenya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d3748;
+            --accent: #e53e3e;
+            --light: #f7fafc;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #dd6b20;
+            --info: #3182ce;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #c53030;
+            transform: translateY(-2px);
+        }
+        
+        .btn-large {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .countdown-container {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem auto;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .countdown-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        
+        .countdown-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: rgba(255,255,255,0.2);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        
+        /* Content Sections */
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .reasons-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .reason-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .reason-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .reason-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .reason-item h3 i {
+            color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #cbd5e0;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #2d3748;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            background-color: #f5f7fa;
+        }
+        
+        .dashboard-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .dashboard-sidebar {
+            width: 250px;
+            background: white;
+            height: calc(100vh - 70px);
+            position: fixed;
+            top: 70px;
+            left: 0;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            z-index: 90;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 1rem 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: var(--light);
+            color: var(--primary);
+            border-right: 3px solid var(--accent);
+        }
+        
+        .dashboard-content {
+            margin-left: 250px;
+            padding: 2rem;
+            transition: margin-left 0.3s;
+        }
+        
+        .dashboard-section {
+            display: none;
+        }
+        
+        .dashboard-section.active {
+            display: block;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .chart-placeholder {
+            height: 300px;
+            background: var(--light);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+        }
+        
+        /* Survey Styles */
+        .survey-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--info);
+        }
+        
+        .survey-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .survey-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .survey-reward {
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .survey-question {
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .survey-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .survey-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .survey-option input {
+            margin: 0;
+        }
+        
+        .survey-submit {
+            margin-top: 1rem;
+        }
+        
+        .extra-survey-payment {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        /* Withdrawal Styles */
+        .withdrawal-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .withdrawal-option {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .withdrawal-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        .withdrawal-option i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .withdrawal-form {
+            display: none;
+            margin-top: 1.5rem;
+        }
+        
+        .withdrawal-info {
+            background: #e6fffa;
+            border: 1px solid #81e6d9;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        /* Terms and Conditions */
+        .terms-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .terms-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .terms-section h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        /* Auth Modal Styles */
+        .auth-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .auth-header h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .auth-toggle {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #cbd5e0;
+        }
+        
+        .toggle-btn {
+            flex: 1;
+            padding: 0.8rem;
+            background: #f7fafc;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .toggle-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .input-group {
+            display: flex;
+        }
+        
+        .input-prefix {
+            background: #edf2f7;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e0;
+            border-right: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .input-group input {
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .payment-details {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .payment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .payment-item:last-child {
+            border-bottom: none;
+        }
+        
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .dashboard-sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .dashboard-sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .dashboard-content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .auth-buttons {
+                gap: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .countdown {
+                gap: 1rem;
+            }
+            
+            .countdown-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+            
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-number {
+                align-self: center;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Website -->
+    <div id="main-website">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-globe-africa"></i>
+                        <h1>Global Research Kenya</h1>
+                    </div>
+                    <div class="nav-links">
+                        <a href="#home">Home</a>
+                        <a href="#about">About</a>
+                        <a href="#how-it-works">How It Works</a>
+                        <a href="#activation">Activation</a>
+                    </div>
+                    <div class="auth-buttons">
+                        <a href="#" class="btn btn-outline" id="login-btn">Login</a>
+                        <a href="#" class="btn btn-primary" id="signup-btn">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Earn <span class="highlight">KES 250-350</span> Per Survey in Kenya</h2>
+                    <p>Join Global Research Kenya today and start earning money by sharing your opinions. Instant M-Pesa payouts, real surveys, genuine earnings.</p>
+                    
+                    <div class="countdown-container">
+                        <h3 class="countdown-title">Launching In:</h3>
+                        <div class="countdown">
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="days">00</div>
+                                <div class="countdown-label">Days</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="hours">00</div>
+                                <div class="countdown-label">Hours</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="minutes">00</div>
+                                <div class="countdown-label">Minutes</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-number" id="seconds">00</div>
+                                <div class="countdown-label">Seconds</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn btn-primary btn-large" id="hero-activate-btn">Activate Account Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about" style="background-color: white;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Global Research Kenya</h2>
+                    <p>Connecting Kenyan voices with global brands and decision makers</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Market Research</h3>
+                        <p>We help businesses understand Kenyan consumer preferences through reliable data collection and analysis.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Community Focus</h3>
+                        <p>We empower Kenyans by providing opportunities to earn while sharing valuable opinions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3>Fair Compensation</h3>
+                        <p>We believe your time and opinions are valuable, so we offer competitive compensation for every survey.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="section" id="how-it-works">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                    <p>Start earning in just a few simple steps</p>
+                </div>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Create Your Account</h3>
+                            <p>Sign up with your basic details to join our community of survey takers.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Activate Your Account</h3>
+                            <p>Pay a one-time activation fee of KES 250 to access our premium survey platform.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Complete Surveys</h3>
+                            <p>Share your opinions through surveys and earn KES 250-350 per completed survey.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Get Paid</h3>
+                            <p>Withdraw your earnings directly to your M-Pesa, Airtel Money, or bank account.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activation Fee Section -->
+        <section class="section" id="activation" style="background-color: white;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why the Activation Fee?</h2>
+                    <p>Understanding the value behind our one-time KES 250 activation fee</p>
+                </div>
+                <div class="reasons-container">
+                    <div class="reason-item">
+                        <h3><i class="fas fa-shield-alt"></i> Platform Maintenance</h3>
+                        <p>The activation fee helps us maintain a secure, reliable platform with regular updates and improvements to enhance your experience.</p>
+                    </div>
+                    <div class="reason-item">
+                        <h3><i class="fas fa-user-check"></i> Verified Community</h3>
+                        <p>This fee ensures we maintain a community of serious participants, reducing spam and improving survey quality for everyone.</p>
+                    </div>
+                    <div class="reason-item">
+                        <h3><i class="fas fa-hand-holding-usd"></i> Higher Value Surveys</h3>
+                        <p>Activated members receive access to premium surveys with higher compensation rates from reputable brands.</p>
+                    </div>
+                    <div class="reason-item">
+                        <h3><i class="fas fa-headset"></i> Priority Support</h3>
+                        <p>Activated members receive priority customer support and faster withdrawal processing times.</p>
+                    </div>
+                    <div class="reason-item">
+                        <h3><i class="fas fa-gift"></i> Exclusive Opportunities</h3>
+                        <p>Gain access to exclusive focus groups, product testing opportunities, and special bonuses not available to non-activated users.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>Global Research Kenya</h3>
+                        <p>Connecting Kenyan voices with global decision makers through reliable market research.</p>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <a href="#home">Home</a>
+                        <a href="#about">About Us</a>
+                        <a href="#how-it-works">How It Works</a>
+                        <a href="#activation">Activation</a>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact Us</h3>
+                        <p><i class="fas fa-phone"></i> 0712 345 678</p>
+                        <p><i class="fas fa-envelope"></i> support@globalresearchkenya.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; Copyright 2025-2026 Global Research Kenya. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="dashboard-header">
+            <div class="container">
+                <div class="dashboard-nav">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="logo">
+                        <i class="fas fa-globe-africa"></i>
+                        <h1>Global Research Kenya</h1>
+                    </div>
+                    <div class="auth-buttons">
+                        <button class="btn btn-outline" id="logout-btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-sidebar" id="dashboard-sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" data-section="overview"><i class="fas fa-chart-line"></i> Overview</a></li>
+                <li><a href="#" data-section="profile"><i class="fas fa-user"></i> User Profile</a></li>
+                <li><a href="#" data-section="tasks"><i class="fas fa-tasks"></i> Available Tasks</a></li>
+                <li><a href="#" data-section="withdrawal"><i class="fas fa-wallet"></i> Withdrawal</a></li>
+                <li><a href="#" data-section="referral"><i class="fas fa-user-friends"></i> Referral Bonus</a></li>
+                <li><a href="#" data-section="help"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                <li><a href="#" data-section="terms"><i class="fas fa-file-contract"></i> Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <div class="dashboard-content" id="dashboard-content">
+            <!-- Overview Section -->
+            <div class="dashboard-section active" id="overview-section">
+                <h2>Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="expenses">KES 250</div>
+                        <div class="stat-label">Expenses</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="account-balance">KES 0</div>
+                        <div class="stat-label">Account Balance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-money-in">KES 0</div>
+                        <div class="stat-label">Total Money In</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-withdrawal">KES 0</div>
+                        <div class="stat-label">Total Withdrawal</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Earnings Analysis</h3>
+                    <div class="chart-placeholder">
+                        <p>Earnings chart will be displayed here</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="dashboard-section" id="profile-section">
+                <h2>User Profile</h2>
+                <div class="stat-card">
+                    <div class="form-group">
+                        <label for="profile-name">Full Name</label>
+                        <input type="text" id="profile-name" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-phone">Phone Number</label>
+                        <input type="text" id="profile-phone" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-email">Email Address</label>
+                        <input type="email" id="profile-email" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-join-date">Join Date</label>
+                        <input type="text" id="profile-join-date" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks Section -->
+            <div class="dashboard-section" id="tasks-section">
+                <h2>Available Tasks</h2>
+                <div id="surveys-container">
+                    <!-- Surveys will be dynamically added here -->
+                </div>
+
+                <div class="extra-survey-payment">
+                    <h3>Want to do more surveys today?</h3>
+                    <p>Pay KES 100 to unlock additional surveys for today.</p>
+                    <button class="btn btn-primary" id="pay-extra-survey-btn">Pay KES 100 for Extra Survey</button>
+                </div>
+            </div>
+
+            <!-- Withdrawal Section -->
+            <div class="dashboard-section" id="withdrawal-section">
+                <h2>Withdraw Earnings</h2>
+                <div class="withdrawal-info">
+                    <p><strong>Minimum Withdrawal:</strong> KES 500</p>
+                    <p><strong>Withdrawal Limit:</strong> Once per day</p>
+                    <p><strong>Processing Time:</strong> 4 hours during working hours (Monday-Friday, 8 AM - 5 PM)</p>
+                </div>
+
+                <div class="withdrawal-options">
+                    <div class="withdrawal-option" data-method="mpesa">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>M-Pesa</h4>
+                        <p>Instant transfer to your M-Pesa</p>
+                    </div>
+                    <div class="withdrawal-option" data-method="airtel">
+                        <i class="fas fa-wifi"></i>
+                        <h4>Airtel Money</h4>
+                        <p>Transfer to Airtel Money</p>
+                    </div>
+                    <div class="withdrawal-option" data-method="bank">
+                        <i class="fas fa-university"></i>
+                        <h4>Bank Transfer</h4>
+                        <p>Transfer to your bank account</p>
+                    </div>
+                </div>
+                
+                <div class="withdrawal-form" id="withdrawal-form">
+                    <form id="withdrawal-details">
+                        <div class="form-group">
+                            <label for="withdrawal-amount">Amount (KES)</label>
+                            <input type="number" id="withdrawal-amount" min="500" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="withdrawal-account">Account Details</label>
+                            <input type="text" id="withdrawal-account" placeholder="Phone number or account details" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Request Withdrawal</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Referral Section -->
+            <div class="dashboard-section" id="referral-section">
+                <h2>Referral Bonus</h2>
+                <div class="stat-card">
+                    <h3>Your Referral Code</h3>
+                    <div class="code" id="referral-code">GRK-8X2F9B</div>
+                    <button class="btn btn-primary" id="copy-code">Copy Code</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="referral-count">0</div>
+                        <div class="stat-label">Total Referrals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="referral-earnings">KES 0</div>
+                        <div class="stat-label">Referral Earnings</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Section -->
+            <div class="dashboard-section" id="help-section">
+                <h2>Help & Support</h2>
+                <div class="stat-card">
+                    <h3>Contact Support</h3>
+                    <p>If you need assistance, please contact our support team:</p>
+                    <ul>
+                        <li><strong>Phone:</strong> 0712 345 678</li>
+                        <li><strong>Email:</strong> support@globalresearchkenya.com</li>
+                        <li><strong>Hours:</strong> Monday-Friday, 8 AM - 5 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Terms Section -->
+            <div class="dashboard-section" id="terms-section">
+                <h2>Terms & Conditions</h2>
+                <div class="terms-content">
+                    <div class="terms-section">
+                        <h3>1. Account Registration</h3>
+                        <p>Users must provide accurate and complete information during registration. Each user is allowed only one account.</p>
+                    </div>
+                    <div class="terms-section">
+                        <h3>2. Account Activation</h3>
+                        <p>A one-time activation fee of KES 250 is required to access the full platform features.</p>
+                    </div>
+                    <div class="terms-section">
+                        <h3>3. Surveys and Tasks</h3>
+                        <p>Users are allowed one free survey per day. Additional surveys require a payment of KES 100 each. All opinion answers in surveys are considered correct.</p>
+                    </div>
+                    <div class="terms-section">
+                        <h3>4. Earnings and Payments</h3>
+                        <p>Users earn KES 250-350 per survey. All opinion answers are correct and users receive full payment for completing surveys.</p>
+                    </div>
+                    <div class="terms-section">
+                        <h3>5. Withdrawals</h3>
+                        <p>Minimum withdrawal amount is KES 500. Withdrawals are limited to once per day. Processing occurs during working hours (Monday-Friday, 8 AM - 5 PM) with a 4-hour approval time.</p>
+                    </div>
+                    <div class="terms-section">
+                        <h3>6. Referral Program</h3>
+                        <p>Users earn KES 200 for each successful referral who activates their account. Referral bonuses are subject to change and may have expiration dates.</p>
+                    </div>
+                    <div class="terms-section">
+                        <h3>7. Prohibited Activities</h3>
+                        <p>Creating multiple accounts, providing false information, or attempting to manipulate the system will result in account suspension.</p>
+                    </div>
+                    <div class="terms-section">
+                        <h3>8. Termination</h3>
+                        <p>Global Research Kenya reserves the right to suspend or terminate accounts that violate these terms and conditions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            
+            <div class="auth-header">
+                <h2 id="auth-title">Create Account</h2>
+                <p id="auth-subtitle">Join thousands of Kenyans earning through paid surveys</p>
+            </div>
+
+            <div class="auth-toggle">
+                <button class="toggle-btn active" id="login-toggle">Login</button>
+                <button class="toggle-btn" id="signup-toggle">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form active" id="login-form">
+                <div class="form-group">
+                    <label for="login-phone">Phone Number</label>
+                    <div class="input-group">
+                        <span class="input-prefix">+254</span>
+                        <input type="tel" id="login-phone" placeholder="712 345 678" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="remember-me">
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large">Login to Dashboard</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form class="auth-form" id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-phone">Phone Number</label>
+                    <div class="input-group">
+                        <span class="input-prefix">+254</span>
+                        <input type="tel" id="signup-phone" placeholder="712 345 678" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-referral">Referral Code (Optional)</label>
+                    <input type="text" id="signup-referral" placeholder="Enter referral code if you have one">
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" placeholder="Confirm your password" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox">
+                        <input type="checkbox" id="agree-terms" required>
+                        I agree to the <a href="#" id="view-terms">Terms and Conditions</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large" id="signup-btn">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Activation Modal -->
+    <div class="modal" id="activation-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-activation">&times;</span>
+            
+            <div class="auth-header">
+                <h2>Activate Your Account</h2>
+                <p>Complete your activation to start earning with Global Research Kenya</p>
+            </div>
+
+            <div class="payment-details">
+                <h3>Payment Details</h3>
+                <p>Send KES 250 to the following details:</p>
+                
+                <div class="payment-item">
+                    <span><strong>Paybill Number:</strong></span>
+                    <span>400200 <button class="copy-btn" data-text="400200">Copy</button></span>
+                </div>
+                
+                <div class="payment-item">
+                    <span><strong>Account Number:</strong></span>
+                    <span>01101791245001 <button class="copy-btn" data-text="01101791245001">Copy</button></span>
+                </div>
+                
+                <div class="payment-item">
+                    <span><strong>Amount:</strong></span>
+                    <span>KES 250</span>
+                </div>
+            </div>
+
+            <form id="mpesa-activation-form">
+                <div class="form-group">
+                    <label for="mpesa-message">Paste Your M-PESA Confirmation Message</label>
+                    <textarea id="mpesa-message" rows="5" placeholder="Paste your M-PESA confirmation message here" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">Verify & Activate Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Extra Survey Payment Modal -->
+    <div class="modal" id="extra-survey-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-extra-survey">&times;</span>
+            
+            <div class="auth-header">
+                <h2>Pay for Extra Survey</h2>
+                <p>Pay KES 100 to unlock additional surveys for today</p>
+            </div>
+
+            <div class="payment-details">
+                <h3>Payment Details</h3>
+                <p>Send KES 100 to the following details:</p>
+                
+                <div class="payment-item">
+                    <span><strong>Paybill Number:</strong></span>
+                    <span>400200 <button class="copy-btn" data-text="400200">Copy</button></span>
+                </div>
+                
+                <div class="payment-item">
+                    <span><strong>Account Number:</strong></span>
+                    <span>01101791245001 <button class="copy-btn" data-text="01101791245001">Copy</button></span>
+                </div>
+                
+                <div class="payment-item">
+                    <span><strong>Amount:</strong></span>
+                    <span>KES 100</span>
+                </div>
+            </div>
+
+            <form id="extra-survey-payment-form">
+                <div class="form-group">
+                    <label for="extra-survey-message">Paste Your M-PESA Confirmation Message</label>
+                    <textarea id="extra-survey-message" rows="5" placeholder="Paste your M-PESA confirmation message here" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">Verify Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Survey Modal -->
+    <div class="modal" id="survey-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-survey">&times;</span>
+            
+            <div class="auth-header">
+                <h2 id="survey-title">Consumer Preferences in Kenya - Survey 1</h2>
+                <p>All opinion answers are correct. Complete the survey to earn KES 300</p>
+            </div>
+
+            <div id="survey-questions">
+                <!-- Survey questions will be dynamically added here -->
+            </div>
+
+            <div class="survey-progress">
+                <p>Question <span id="current-question">1</span> of <span id="total-questions">20</span></p>
+                <button class="btn btn-primary" id="next-question-btn" style="display: none;">Next Question</button>
+                <button class="btn btn-primary" id="submit-survey-btn" style="display: none;">Submit Survey</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set launch date to November 26, 2025 at 7:00 PM
+        const launchDate = new Date('November 26, 2025 19:00:00').getTime();
+        
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+            
+            // If countdown is over
+            if (distance < 0) {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+                document.querySelector('.countdown-title').innerText = 'Platform is Now Live! 🎉';
+                return;
+            }
+            
+            // Calculate time units
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Update display
+            document.getElementById('days').innerText = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // Dashboard Navigation
+        const menuToggle = document.getElementById('menu-toggle');
+        const dashboardSidebar = document.getElementById('dashboard-sidebar');
+        const dashboardContent = document.getElementById('dashboard-content');
+        const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+        const dashboardSections = document.querySelectorAll('.dashboard-section');
+        
+        menuToggle.addEventListener('click', function() {
+            dashboardSidebar.classList.toggle('active');
+        });
+        
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Hide all sections
+                dashboardSections.forEach(section => section.classList.remove('active'));
+                
+                // Show selected section
+                const sectionId = this.getAttribute('data-section') + '-section';
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Close sidebar on mobile
+                if (window.innerWidth <= 768) {
+                    dashboardSidebar.classList.remove('active');
+                }
+            });
+        });
+        
+        // Close sidebar when clicking on content on mobile
+        dashboardContent.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+                dashboardSidebar.classList.remove('active');
+            }
+        });
+        
+        // Modal Functionality
+        const authModal = document.getElementById('auth-modal');
+        const activationModal = document.getElementById('activation-modal');
+        const extraSurveyModal = document.getElementById('extra-survey-modal');
+        const surveyModal = document.getElementById('survey-modal');
+        const loginBtn = document.getElementById('login-btn');
+        const signupBtn = document.getElementById('signup-btn');
+        const heroActivateBtn = document.getElementById('hero-activate-btn');
+        const closeModal = document.getElementById('close-modal');
+        const closeActivation = document.getElementById('close-activation');
+        const closeExtraSurvey = document.getElementById('close-extra-survey');
+        const closeSurvey = document.getElementById('close-survey');
+        const loginToggle = document.getElementById('login-toggle');
+        const signupToggle = document.getElementById('signup-toggle');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const authTitle = document.getElementById('auth-title');
+        const authSubtitle = document.getElementById('auth-subtitle');
+        const payExtraSurveyBtn = document.getElementById('pay-extra-survey-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const mainWebsite = document.getElementById('main-website');
+        const dashboard = document.getElementById('dashboard');
+        
+        // User data storage
+        let currentUser = null;
+        let userSurveysCompleted = {};
+        let extraSurveysAvailable = 0;
+        
+        // Open modal
+        function openAuthModal(action) {
+            authModal.style.display = 'flex';
+            if (action === 'login') {
+                loginToggle.click();
+            } else {
+                signupToggle.click();
+            }
+        }
+        
+        function openActivationModal() {
+            activationModal.style.display = 'flex';
+        }
+        
+        function openExtraSurveyModal() {
+            extraSurveyModal.style.display = 'flex';
+        }
+        
+        function openSurveyModal(surveyId) {
+            document.getElementById('survey-title').textContent = surveys[surveyId].title;
+            currentSurveyId = surveyId;
+            surveyModal.style.display = 'flex';
+            loadSurveyQuestions(surveyId);
+        }
+        
+        // Event listeners
+        loginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            openAuthModal('login');
+        });
+        
+        signupBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            openAuthModal('signup');
+        });
+        
+        heroActivateBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            openAuthModal('signup');
+        });
+        
+        payExtraSurveyBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            openExtraSurveyModal();
+        });
+        
+        logoutBtn.addEventListener('click', function() {
+            dashboard.style.display = 'none';
+            mainWebsite.style.display = 'block';
+            currentUser = null;
+        });
+        
+        closeModal.addEventListener('click', function() {
+            authModal.style.display = 'none';
+        });
+        
+        closeActivation.addEventListener('click', function() {
+            activationModal.style.display = 'none';
+        });
+        
+        closeExtraSurvey.addEventListener('click', function() {
+            extraSurveyModal.style.display = 'none';
+        });
+        
+        closeSurvey.addEventListener('click', function() {
+            surveyModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === authModal) {
+                authModal.style.display = 'none';
+            }
+            if (e.target === activationModal) {
+                activationModal.style.display = 'none';
+            }
+            if (e.target === extraSurveyModal) {
+                extraSurveyModal.style.display = 'none';
+            }
+            if (e.target === surveyModal) {
+                surveyModal.style.display = 'none';
+            }
+        });
+        
+        // Toggle between login and signup forms
+        loginToggle.addEventListener('click', function() {
+            loginToggle.classList.add('active');
+            signupToggle.classList.remove('active');
+            loginForm.classList.add('active');
+            signupForm.classList.remove('active');
+            authTitle.textContent = 'Welcome Back';
+            authSubtitle.textContent = 'Login to your account to continue earning';
+        });
+        
+        signupToggle.addEventListener('click', function() {
+            signupToggle.classList.add('active');
+            loginToggle.classList.remove('active');
+            signupForm.classList.add('active');
+            loginForm.classList.remove('active');
+            authTitle.textContent = 'Create Account';
+            authSubtitle.textContent = 'Join thousands of Kenyans earning through paid surveys';
+        });
+        
+        // Form submission handlers
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const phone = document.getElementById('login-phone').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!phone || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // For demo purposes, we'll just show the dashboard
+            currentUser = {
+                name: "Demo User",
+                phone: phone,
+                email: "demo@example.com",
+                joinDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+            };
+            
+            mainWebsite.style.display = 'none';
+            dashboard.style.display = 'block';
+            authModal.style.display = 'none';
+            
+            // Update profile with actual user data
+            updateUserProfile();
+            loadSurveys();
+        });
+        
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const phone = document.getElementById('signup-phone').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            const agreeTerms = document.getElementById('agree-terms').checked;
+            
+            if (!name || !phone || !email || !password || !confirmPassword) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (!agreeTerms) {
+                alert('Please agree to the Terms and Conditions');
+                return;
+            }
+            
+            // Store user data
+            currentUser = {
+                name: name,
+                phone: phone,
+                email: email,
+                joinDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+            };
+            
+            alert('Account created successfully! Please proceed with activation to start earning.');
+            authModal.style.display = 'none';
+            openActivationModal();
+            
+            // Clear form
+            document.getElementById('signup-form').reset();
+        });
+        
+        // M-Pesa Activation Form
+        document.getElementById('mpesa-activation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const mpesaMessage = document.getElementById('mpesa-message').value;
+            
+            // Validate M-Pesa message
+            if (!validateMpesaMessage(mpesaMessage, 250)) {
+                alert('Invalid M-Pesa message. Please check that:\n- Amount is KES 250\n- Account number is 01101791245001\n- Message is from M-Pesa');
+                return;
+            }
+            
+            alert('Account activated successfully! You can now access the dashboard.');
+            activationModal.style.display = 'none';
+            mainWebsite.style.display = 'none';
+            dashboard.style.display = 'block';
+            
+            // Update profile with actual user data
+            updateUserProfile();
+            loadSurveys();
+            
+            // Clear form
+            document.getElementById('mpesa-message').value = '';
+        });
+        
+        // Extra Survey Payment Form
+        document.getElementById('extra-survey-payment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const mpesaMessage = document.getElementById('extra-survey-message').value;
+            
+            // Validate M-Pesa message
+            if (!validateMpesaMessage(mpesaMessage, 100)) {
+                alert('Invalid M-Pesa message. Please check that:\n- Amount is KES 100\n- Account number is 01101791245001\n- Message is from M-Pesa');
+                return;
+            }
+            
+            // Add extra survey
+            extraSurveysAvailable++;
+            updateSurveyStatus();
+            
+            alert('Payment verified! You can now take additional surveys today.');
+            extraSurveyModal.style.display = 'none';
+            
+            // Clear form
+            document.getElementById('extra-survey-message').value = '';
+        });
+        
+        // Withdrawal options
+        const withdrawalOptions = document.querySelectorAll('.withdrawal-option');
+        const withdrawalForm = document.getElementById('withdrawal-form');
+        
+        withdrawalOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const method = this.getAttribute('data-method');
+                withdrawalForm.style.display = 'block';
+                
+                // Set placeholder based on method
+                const accountInput = document.getElementById('withdrawal-account');
+                if (method === 'mpesa') {
+                    accountInput.placeholder = 'M-Pesa phone number (e.g., 0712 345 678)';
+                } else if (method === 'airtel') {
+                    accountInput.placeholder = 'Airtel Money phone number (e.g., 0733 123 456)';
+                } else {
+                    accountInput.placeholder = 'Bank account details';
+                }
+            });
+        });
+        
+        // Withdrawal form submission
+        document.getElementById('withdrawal-details').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const amount = document.getElementById('withdrawal-amount').value;
+            
+            if (amount < 500) {
+                alert('Minimum withdrawal amount is KES 500');
+                return;
+            }
+            
+            // Check if it's a working day and time
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+            const hour = now.getHours();
+            
+            if (day === 0 || day === 6 || hour < 8 || hour >= 17) {
+                alert('Withdrawals are processed Monday to Friday, 8 AM to 5 PM. Your request will be processed on the next working day.');
+            } else {
+                alert(`Withdrawal request of KES ${amount} submitted successfully! Funds will be processed within 4 hours.`);
+            }
+            
+            this.reset();
+            withdrawalForm.style.display = 'none';
+        });
+        
+        // Copy buttons
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                navigator.clipboard.writeText(text)
+                    .then(() => {
+                        alert('Copied to clipboard: ' + text);
+                    })
+                    .catch(err => {
+                        console.error('Failed to copy: ', err);
+                    });
+            });
+        });
+        
+        // Copy referral code
+        document.getElementById('copy-code').addEventListener('click', function() {
+            const code = document.getElementById('referral-code').textContent;
+            navigator.clipboard.writeText(code)
+                .then(() => {
+                    alert('Referral code copied to clipboard!');
+                })
+                .catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+        });
+        
+        // View terms and conditions
+        document.getElementById('view-terms').addEventListener('click', function(e) {
+            e.preventDefault();
+            authModal.style.display = 'none';
+            dashboard.style.display = 'block';
+            mainWebsite.style.display = 'none';
+            
+            // Show terms section
+            sidebarLinks.forEach(l => l.classList.remove('active'));
+            document.querySelector('[data-section="terms"]').classList.add('active');
+            
+            dashboardSections.forEach(section => section.classList.remove('active'));
+            document.getElementById('terms-section').classList.add('active');
+        });
+        
+        // Helper functions
+        function validateMpesaMessage(message, expectedAmount) {
+            // Check if message contains the correct account number and amount
+            const hasAccount = message.includes('01101791245001');
+            const amountPattern = new RegExp(`Ksh${expectedAmount}\\.00|Ksh ${expectedAmount}\\.00|${expectedAmount}\\.00 sent|${expectedAmount} sent|Ksh${expectedAmount}|${expectedAmount}\\.00`);
+            const hasAmount = amountPattern.test(message);
+            
+            return hasAccount && hasAmount;
+        }
+        
+        // Update user profile with actual data
+        function updateUserProfile() {
+            if (currentUser) {
+                document.getElementById('profile-name').value = currentUser.name;
+                document.getElementById('profile-phone').value = currentUser.phone;
+                document.getElementById('profile-email').value = currentUser.email;
+                document.getElementById('profile-join-date').value = currentUser.joinDate;
+            }
+        }
+        
+        // Load surveys into the tasks section
+        function loadSurveys() {
+            const surveysContainer = document.getElementById('surveys-container');
+            surveysContainer.innerHTML = '';
+            
+            surveys.forEach((survey, index) => {
+                const isCompleted = userSurveysCompleted[index] || false;
+                
+                const surveyCard = document.createElement('div');
+                surveyCard.className = 'survey-card';
+                surveyCard.innerHTML = `
+                    <div class="survey-header">
+                        <div class="survey-title">${survey.title}</div>
+                        <div class="survey-reward">KES ${survey.reward}</div>
+                    </div>
+                    <div class="survey-info">
+                        <p><strong>Description:</strong> ${survey.description}</p>
+                        <p><strong>Questions:</strong> ${survey.questions.length}</p>
+                        <p><strong>Time Estimate:</strong> ${survey.timeEstimate}</p>
+                        <p id="survey-status-${index}">Status: <span style="color: ${isCompleted ? 'var(--success)' : 'var(--accent)'}">${isCompleted ? 'Completed' : 'Available'}</span></p>
+                    </div>
+                    <button class="btn btn-primary start-survey-btn" data-survey-id="${index}" ${isCompleted ? 'disabled style="background-color: #ccc;"' : ''}>
+                        ${isCompleted ? 'Survey Completed' : 'Start Survey'}
+                    </button>
+                `;
+                
+                surveysContainer.appendChild(surveyCard);
+            });
+            
+            // Add event listeners to survey buttons
+            document.querySelectorAll('.start-survey-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const surveyId = this.getAttribute('data-survey-id');
+                    
+                    if (userSurveysCompleted[surveyId] && extraSurveysAvailable === 0) {
+                        alert('You have already completed this survey. Please pay KES 100 to do more surveys today.');
+                        openExtraSurveyModal();
+                        return;
+                    }
+                    
+                    openSurveyModal(surveyId);
+                });
+            });
+        }
+        
+        // Update survey status display
+        function updateSurveyStatus() {
+            // Update the extra surveys info
+            if (extraSurveysAvailable > 0) {
+                document.querySelector('.extra-survey-payment p').textContent = 
+                    `You have ${extraSurveysAvailable} extra survey(s) available. Pay KES 100 for more.`;
+            }
+            
+            // Reload surveys to update status
+            loadSurveys();
+        }
+        
+        // Survey data - 10 real surveys with 20 questions each
+        const surveys = [
+            {
+                title: "Consumer Preferences in Kenya",
+                reward: 300,
+                description: "Share your opinions on consumer products and services in Kenya",
+                timeEstimate: "15-20 minutes",
+                questions: [
+                    {
+                        question: "Which of these factors is most important to you when purchasing a new smartphone in Kenya?",
+                        options: ["Price and affordability", "Camera quality", "Battery life", "Brand reputation"]
+                    },
+                    {
+                        question: "How often do you use mobile banking services like M-Pesa for transactions?",
+                        options: ["Daily", "Weekly", "Monthly", "Rarely or never"]
+                    },
+                    {
+                        question: "Which local Kenyan TV station do you watch most frequently?",
+                        options: ["Citizen TV", "NTV Kenya", "KTN News", "I don't watch local TV"]
+                    },
+                    {
+                        question: "What type of content do you prefer to watch online?",
+                        options: ["Educational content", "Entertainment", "News and current affairs", "Sports"]
+                    },
+                    {
+                        question: "Which social media platform do you use most often?",
+                        options: ["Facebook", "WhatsApp", "Twitter (X)", "Instagram", "TikTok"]
+                    },
+                    {
+                        question: "How do you typically shop for groceries?",
+                        options: ["Local markets", "Supermarkets", "Online delivery", "Small shops (dukas)"]
+                    },
+                    {
+                        question: "What is your preferred method of transportation in Kenya?",
+                        options: ["Matatu", "Personal car", "Boda boda", "Walking", "Ride-hailing apps"]
+                    },
+                    {
+                        question: "Which Kenyan bank do you prefer for your financial needs?",
+                        options: ["Equity Bank", "KCB Bank", "Co-operative Bank", "Standard Chartered", "I don't have a bank account"]
+                    },
+                    {
+                        question: "What type of music do you enjoy listening to?",
+                        options: ["Gospel", "Bongo Flava", "Hip Hop/Rap", "Reggae", "Local Kenyan music"]
+                    },
+                    {
+                        question: "How do you stay informed about current events in Kenya?",
+                        options: ["Television news", "Radio", "Social media", "Newspapers", "Word of mouth"]
+                    },
+                    {
+                        question: "What is your favorite Kenyan dish?",
+                        options: ["Ugali with sukuma wiki", "Nyama choma", "Chapati with beans", "Pilau", "Githeri"]
+                    },
+                    {
+                        question: "How do you typically spend your weekends?",
+                        options: ["With family", "Socializing with friends", "Church activities", "Resting at home", "Working"]
+                    },
+                    {
+                        question: "What is your preferred mobile network provider in Kenya?",
+                        options: ["Safaricom", "Airtel", "Telkom", "I don't have a preference"]
+                    },
+                    {
+                        question: "How important is internet connectivity in your daily life?",
+                        options: ["Very important", "Important", "Somewhat important", "Not important"]
+                    },
+                    {
+                        question: "What type of housing do you currently live in?",
+                        options: ["Rented apartment", "Own house", "Family house", "Estate housing", "Informal settlement"]
+                    },
+                    {
+                        question: "How do you typically access the internet?",
+                        options: ["Mobile data", "Home Wi-Fi", "Work/school internet", "Cyber cafe", "I don't use internet regularly"]
+                    },
+                    {
+                        question: "What is your main source of income?",
+                        options: ["Employment", "Business", "Farming", "Casual work", "Other"]
+                    },
+                    {
+                        question: "How often do you eat out at restaurants?",
+                        options: ["Once a week", "A few times a month", "Rarely", "Never"]
+                    },
+                    {
+                        question: "What is your preferred method of saving money?",
+                        options: ["Bank account", "Mobile money (M-Pesa)", "SACCO", "At home", "I don't save regularly"]
+                    },
+                    {
+                        question: "How would you rate the quality of healthcare services in Kenya?",
+                        options: ["Excellent", "Good", "Fair", "Poor", "I don't know"]
+                    }
+                ]
+            },
+            {
+                title: "Technology Adoption in Kenya",
+                reward: 320,
+                description: "Share your experiences with technology and digital services",
+                timeEstimate: "12-15 minutes",
+                questions: [
+                    {
+                        question: "How frequently do you use smartphone apps for daily tasks?",
+                        options: ["Multiple times daily", "Once daily", "A few times weekly", "Rarely"]
+                    },
+                    {
+                        question: "Which of these online services do you use most frequently?",
+                        options: ["Social media", "Online shopping", "Banking apps", "Streaming services"]
+                    },
+                    {
+                        question: "How concerned are you about online privacy and data security?",
+                        options: ["Very concerned", "Somewhat concerned", "Not very concerned", "Not concerned at all"]
+                    },
+                    {
+                        question: "What is your primary use of the internet?",
+                        options: ["Communication", "Entertainment", "Education", "Business", "News"]
+                    },
+                    {
+                        question: "How often do you make online purchases?",
+                        options: ["Weekly", "Monthly", "A few times a year", "Never"]
+                    },
+                    {
+                        question: "Which device do you use most frequently to access the internet?",
+                        options: ["Smartphone", "Laptop", "Tablet", "Desktop computer"]
+                    },
+                    {
+                        question: "How would you rate your digital literacy skills?",
+                        options: ["Expert", "Advanced", "Intermediate", "Basic", "Beginner"]
+                    },
+                    {
+                        question: "What prevents you from using more digital services?",
+                        options: ["Cost of data", "Lack of trust", "Complexity", "No need", "Poor connectivity"]
+                    },
+                    {
+                        question: "How important is having a smartphone in your daily life?",
+                        options: ["Extremely important", "Very important", "Somewhat important", "Not important"]
+                    },
+                    {
+                        question: "Which tech skill would you most like to learn?",
+                        options: ["Coding/programming", "Digital marketing", "Graphic design", "Data analysis", "Cybersecurity"]
+                    },
+                    {
+                        question: "How do you typically learn about new technology?",
+                        options: ["Online tutorials", "Friends/family", "Formal education", "Trial and error", "I don't"]
+                    },
+                    {
+                        question: "What is your biggest concern about technology advancement?",
+                        options: ["Job displacement", "Privacy issues", "Social isolation", "Cost", "No concerns"]
+                    },
+                    {
+                        question: "How often do you update your smartphone apps?",
+                        options: ["Automatically", "Weekly", "Monthly", "Only when necessary", "Never"]
+                    },
+                    {
+                        question: "Which emerging technology interests you most?",
+                        options: ["Artificial Intelligence", "Blockchain", "Virtual Reality", "Internet of Things", "Renewable Energy Tech"]
+                    },
+                    {
+                        question: "How has technology changed your life in the past 5 years?",
+                        options: ["Significantly improved", "Somewhat improved", "No change", "Made things more complicated"]
+                    },
+                    {
+                        question: "What would make you use digital services more often?",
+                        options: ["Lower costs", "Better connectivity", "More user-friendly interfaces", "Better security", "More relevant services"]
+                    },
+                    {
+                        question: "How do you prefer to pay for online purchases?",
+                        options: ["M-Pesa", "Credit/debit card", "Bank transfer", "Cash on delivery", "I don't shop online"]
+                    },
+                    {
+                        question: "Which social media platform do you find most useful?",
+                        options: ["WhatsApp", "Facebook", "Twitter", "Instagram", "LinkedIn", "None"]
+                    },
+                    {
+                        question: "How often do you experience internet connectivity issues?",
+                        options: ["Daily", "Weekly", "Monthly", "Rarely", "Never"]
+                    },
+                    {
+                        question: "What is the main benefit technology has brought to your life?",
+                        options: ["Better communication", "Access to information", "Convenience", "Entertainment", "Business opportunities"]
+                    }
+                ]
+            },
+            {
+                title: "Financial Habits and Banking",
+                reward: 350,
+                description: "Understanding financial behaviors and banking preferences in Kenya",
+                timeEstimate: "18-22 minutes",
+                questions: [
+                    {
+                        question: "How do you primarily manage your daily expenses?",
+                        options: ["Cash", "Mobile money (M-Pesa)", "Bank cards", "Combination of methods"]
+                    },
+                    {
+                        question: "How often do you use mobile banking services?",
+                        options: ["Daily", "Several times a week", "Weekly", "Monthly", "Rarely"]
+                    },
+                    {
+                        question: "What is your main method of saving money?",
+                        options: ["Bank account", "Mobile wallet", "SACCO", "Cash at home", "Investments", "I don't save regularly"]
+                    },
+                    {
+                        question: "How confident are you in managing your personal finances?",
+                        options: ["Very confident", "Somewhat confident", "Neutral", "Not very confident", "Not confident at all"]
+                    },
+                    {
+                        question: "What is the biggest financial challenge you face?",
+                        options: ["Low income", "High expenses", "Lack of financial knowledge", "Debt", "Unemployment", "Inflation"]
+                    },
+                    {
+                        question: "How do you typically receive payments for work or services?",
+                        options: ["Cash", "M-Pesa", "Bank transfer", "Check", "Other digital payment"]
+                    },
+                    {
+                        question: "What financial services do you wish were more accessible?",
+                        options: ["Low-interest loans", "Investment opportunities", "Financial education", "Insurance products", "Retirement planning"]
+                    },
+                    {
+                        question: "How often do you budget your monthly expenses?",
+                        options: ["Always", "Often", "Sometimes", "Rarely", "Never"]
+                    },
+                    {
+                        question: "What factors do you consider when choosing a bank?",
+                        options: ["Fees and charges", "Accessibility of branches", "Mobile banking features", "Customer service", "Interest rates"]
+                    },
+                    {
+                        question: "How do you typically send money to family or friends?",
+                        options: ["M-Pesa", "Bank transfer", "Cash in person", "Through a bus company", "Other mobile money"]
+                    },
+                    {
+                        question: "What is your attitude towards taking loans?",
+                        options: ["Comfortable when necessary", "Prefer to avoid if possible", "Only for emergencies", "Never take loans", "Open to loans for investments"]
+                    },
+                    {
+                        question: "How do you stay informed about financial matters?",
+                        options: ["Bank statements", "Financial apps", "News media", "Friends/family", "Financial advisors", "I don't"]
+                    },
+                    {
+                        question: "What percentage of your income do you try to save?",
+                        options: ["More than 20%", "10-20%", "5-10%", "Less than 5%", "Nothing currently", "It varies"]
+                    },
+                    {
+                        question: "How has mobile money changed your financial habits?",
+                        options: ["Significantly improved", "Somewhat improved", "No major change", "Made things more complicated", "Not sure"]
+                    },
+                    {
+                        question: "What financial goal is most important to you right now?",
+                        options: ["Building emergency savings", "Buying property", "Education funding", "Starting a business", "Retirement planning", "Debt repayment"]
+                    },
+                    {
+                        question: "How do you protect yourself from financial fraud?",
+                        options: ["Using secure passwords", "Monitoring accounts regularly", "Being cautious with personal info", "Using official apps only", "I don't take specific measures"]
+                    },
+                    {
+                        question: "What would encourage you to save more money?",
+                        options: ["Higher interest rates", "Better financial education", "Automated saving tools", "Peer support groups", "More stable income"]
+                    },
+                    {
+                        question: "How do you feel about digital-only banks?",
+                        options: ["Prefer them", "Open to trying", "Prefer traditional banks", "Don't trust them", "Not familiar with them"]
+                    },
+                    {
+                        question: "What is your experience with investment products?",
+                        options: ["Regular investor", "Occasional investor", "Interested but haven't started", "Not interested", "Don't know how to start"]
+                    },
+                    {
+                        question: "How has the economic situation affected your financial planning?",
+                        options: ["Significant impact", "Moderate impact", "Minor impact", "No impact", "Not sure"]
+                    }
+                ]
+            },
+            {
+                title: "Healthcare Services and Access",
+                reward: 280,
+                description: "Share your experiences and opinions on healthcare in Kenya",
+                timeEstimate: "15-18 minutes",
+                questions: [
+                    {
+                        question: "How would you rate the quality of healthcare services in your area?",
+                        options: ["Excellent", "Good", "Fair", "Poor", "Very poor"]
+                    },
+                    {
+                        question: "What is your primary healthcare provider?",
+                        options: ["Public hospital", "Private hospital", "Clinic", "Mission hospital", "Traditional healer", "Self-treatment"]
+                    },
+                    {
+                        question: "How far is your nearest healthcare facility?",
+                        options: ["Less than 1km", "1-5km", "5-10km", "10-20km", "More than 20km"]
+                    },
+                    {
+                        question: "What is the biggest barrier to accessing healthcare for you?",
+                        options: ["Cost", "Distance", "Waiting times", "Quality of care", "Lack of information", "No barriers"]
+                    },
+                    {
+                        question: "How often do you seek medical care when needed?",
+                        options: ["Always", "Often", "Sometimes", "Rarely", "Only in emergencies"]
+                    },
+                    {
+                        question: "Do you have any form of health insurance?",
+                        options: ["NHIF", "Private insurance", "Employer-provided", "Community-based", "No insurance"]
+                    },
+                    {
+                        question: "How satisfied are you with NHIF services?",
+                        options: ["Very satisfied", "Satisfied", "Neutral", "Dissatisfied", "Very dissatisfied", "Not applicable"]
+                    },
+                    {
+                        question: "What health information sources do you trust most?",
+                        options: ["Healthcare professionals", "Government health agencies", "Traditional healers", "Online sources", "Family/friends", "Media"]
+                    },
+                    {
+                        question: "How has COVID-19 changed your approach to healthcare?",
+                        options: ["More cautious about health", "Increased use of telemedicine", "More focus on prevention", "No significant change", "Made access more difficult"]
+                    },
+                    {
+                        question: "What preventive healthcare practices do you regularly follow?",
+                        options: ["Regular check-ups", "Vaccinations", "Exercise", "Balanced diet", "Health screenings", "None regularly"]
+                    },
+                    {
+                        question: "How do you typically pay for healthcare services?",
+                        options: ["Out-of-pocket", "Insurance", "Government programs", "Community support", "Payment plans", "Sometimes go without care"]
+                    },
+                    {
+                        question: "What health issue concerns you most in your community?",
+                        options: ["Malaria", "HIV/AIDS", "Respiratory diseases", "Water-borne diseases", "Non-communicable diseases", "Maternal/child health"]
+                    },
+                    {
+                        question: "How accessible are mental health services in your area?",
+                        options: ["Very accessible", "Somewhat accessible", "Not very accessible", "Not accessible at all", "Not sure"]
+                    },
+                    {
+                        question: "What would most improve healthcare in your community?",
+                        options: ["More facilities", "Lower costs", "Better equipment", "More healthcare workers", "Health education", "Insurance coverage"]
+                    },
+                    {
+                        question: "How often do you use traditional medicine or herbal remedies?",
+                        options: ["Regularly", "Occasionally", "Rarely", "Never", "Only when modern medicine fails"]
+                    },
+                    {
+                        question: "What is your experience with maternal and child health services?",
+                        options: ["Excellent", "Good", "Fair", "Poor", "No experience", "Prefer not to say"]
+                    },
+                    {
+                        question: "How do you typically access health information?",
+                        options: ["Healthcare providers", "Internet", "Radio/TV", "Community health workers", "Printed materials", "Friends/family"]
+                    },
+                    {
+                        question: "What prevents you from seeking preventive healthcare?",
+                        options: ["Cost", "Time constraints", "Distance", "Fear", "Not seeing the need", "Nothing prevents me"]
+                    },
+                    {
+                        question: "How has digital technology impacted your healthcare access?",
+                        options: ["Significant improvement", "Some improvement", "No change", "Made it more difficult", "Not applicable"]
+                    },
+                    {
+                        question: "What is your overall satisfaction with the healthcare system in Kenya?",
+                        options: ["Very satisfied", "Satisfied", "Neutral", "Dissatisfied", "Very dissatisfied"]
+                    }
+                ]
+            },
+            {
+                title: "Education and Skills Development",
+                reward: 310,
+                description: "Share your perspectives on education and skill acquisition in Kenya",
+                timeEstimate: "16-20 minutes",
+                questions: [
+                    {
+                        question: "What is the highest level of education you have completed?",
+                        options: ["Primary school", "Secondary school", "Certificate/Diploma", "Bachelor's degree", "Postgraduate degree", "No formal education"]
+                    },
+                    {
+                        question: "How would you rate the quality of education you received?",
+                        options: ["Excellent", "Good", "Fair", "Poor", "Very poor"]
+                    },
+                    {
+                        question: "What was the biggest challenge you faced in your education?",
+                        options: ["Financial constraints", "Distance to school", "Quality of teaching", "Family responsibilities", "Health issues", "No major challenges"]
+                    },
+                    {
+                        question: "How important is education for success in Kenya?",
+                        options: ["Extremely important", "Very important", "Somewhat important", "Not very important", "Not important at all"]
+                    },
+                    {
+                        question: "What skills do you believe are most valuable in today's job market?",
+                        options: ["Digital skills", "Communication skills", "Technical/vocational skills", "Business skills", "Critical thinking", "All of the above"]
+                    },
+                    {
+                        question: "How accessible is quality education in your community?",
+                        options: ["Very accessible", "Somewhat accessible", "Not very accessible", "Not accessible at all"]
+                    },
+                    {
+                        question: "What is the biggest barrier to education in Kenya?",
+                        options: ["Cost", "Distance to schools", "Quality of education", "Cultural factors", "Lack of infrastructure", "All of the above"]
+                    },
+                    {
+                        question: "How has technology changed education in Kenya?",
+                        options: ["Significant improvement", "Some improvement", "No significant change", "Made education more expensive", "Not sure"]
+                    },
+                    {
+                        question: "What type of skills training would be most beneficial to you?",
+                        options: ["Digital skills", "Business management", "Technical/vocational", "Agricultural skills", "Language skills", "Financial literacy"]
+                    },
+                    {
+                        question: "How do you typically learn new skills?",
+                        options: ["Formal education", "Online courses", "On-the-job training", "Self-study", "Mentorship", "I don't actively learn new skills"]
+                    },
+                    {
+                        question: "What is your opinion on competency-based curriculum (CBC)?",
+                        options: ["Very positive", "Somewhat positive", "Neutral", "Somewhat negative", "Very negative", "Not familiar with it"]
+                    },
+                    {
+                        question: "How important is university education compared to vocational training?",
+                        options: ["University is more important", "Vocational training is more important", "Both are equally important", "Depends on the career path", "Neither is essential"]
+                    },
+                    {
+                        question: "What educational improvement would benefit your community most?",
+                        options: ["More schools", "Better teacher training", "Improved infrastructure", "Technology integration", "Scholarship programs", "Curriculum reform"]
+                    },
+                    {
+                        question: "How do you stay updated with knowledge in your field?",
+                        options: ["Formal courses", "Online resources", "Professional networks", "Reading books/articles", "Work experience", "I don't"]
+                    },
+                    {
+                        question: "What is the role of parents in education?",
+                        options: ["Very important", "Important", "Somewhat important", "Not very important", "Not important at all"]
+                    },
+                    {
+                        question: "How has your education impacted your career opportunities?",
+                        options: ["Significant positive impact", "Some positive impact", "No impact", "Negative impact", "Not applicable"]
+                    },
+                    {
+                        question: "What subject was most valuable in your education?",
+                        options: ["Mathematics", "Languages", "Sciences", "Business studies", "Technical subjects", "Life skills"]
+                    },
+                    {
+                        question: "How can education better prepare youth for employment?",
+                        options: ["More practical skills", "Career guidance", "Entrepreneurship training", "Digital literacy", "Work experience opportunities", "All of the above"]
+                    },
+                    {
+                        question: "What is your view on adult education programs?",
+                        options: ["Very valuable", "Somewhat valuable", "Not very valuable", "Not valuable at all", "Not familiar with them"]
+                    },
+                    {
+                        question: "How does education contribute to national development?",
+                        options: ["Crucial contribution", "Important contribution", "Some contribution", "Little contribution", "No contribution"]
+                    }
+                ]
+            },
+            {
+                title: "Agriculture and Food Security",
+                reward: 290,
+                description: "Share your experiences and opinions on agriculture in Kenya",
+                timeEstimate: "14-18 minutes",
+                questions: [
+                    {
+                        question: "Are you involved in any agricultural activities?",
+                        options: ["Yes, as main occupation", "Yes, as secondary occupation", "Yes, for household consumption", "No, but interested", "No, not interested"]
+                    },
+                    {
+                        question: "What is the main challenge facing farmers in your area?",
+                        options: ["Climate change", "Access to markets", "High input costs", "Pests and diseases", "Lack of modern techniques", "Access to credit"]
+                    },
+                    {
+                        question: "How has climate change affected agriculture in your community?",
+                        options: ["Severe impact", "Moderate impact", "Minor impact", "No impact", "Not sure"]
+                    },
+                    {
+                        question: "What crops do you primarily grow?",
+                        options: ["Maize", "Beans", "Vegetables", "Fruits", "Coffee/tea", "Not applicable"]
+                    },
+                    {
+                        question: "How do you access agricultural information?",
+                        options: ["Extension officers", "Radio/TV", "Mobile apps", "Other farmers", "Input suppliers", "I don't access information"]
+                    },
+                    {
+                        question: "What agricultural technology do you use?",
+                        options: ["Improved seeds", "Irrigation", "Greenhouses", "Mobile apps", "Mechanization", "No technology"]
+                    },
+                    {
+                        question: "How do you typically sell your agricultural produce?",
+                        options: ["Local markets", "Brokers", "Direct to consumers", "Cooperatives", "Processors", "Not applicable"]
+                    },
+                    {
+                        question: "What would most improve agricultural productivity in Kenya?",
+                        options: ["Better extension services", "Access to credit", "Irrigation infrastructure", "Market access", "Climate-resilient crops", "All of the above"]
+                    },
+                    {
+                        question: "How important is agriculture to Kenya's economy?",
+                        options: ["Extremely important", "Very important", "Somewhat important", "Not very important", "Not important at all"]
+                    },
+                    {
+                        question: "What is your main source of food?",
+                        options: ["Own production", "Local markets", "Supermarkets", "Small shops", "Food aid", "Combination"]
+                    },
+                    {
+                        question: "How has technology changed agriculture in your community?",
+                        options: ["Significant positive change", "Some positive change", "No change", "Negative change", "Not applicable"]
+                    },
+                    {
+                        question: "What prevents youth from engaging in agriculture?",
+                        options: ["Perception as old-fashioned", "Lack of capital", "Land access issues", "Unpredictable returns", "Lack of skills", "All of the above"]
+                    },
+                    {
+                        question: "How do you cope with food shortages?",
+                        options: ["Purchase from markets", "Food storage", "Alternative foods", "Community support", "Government assistance", "Reduce consumption"]
+                    },
+                    {
+                        question: "What is your experience with agricultural financing?",
+                        options: ["Easy to access", "Somewhat accessible", "Difficult to access", "Not accessible", "Haven't tried"]
+                    },
+                    {
+                        question: "How has devolution affected agricultural services?",
+                        options: ["Significant improvement", "Some improvement", "No change", "Worsened services", "Not sure"]
+                    },
+                    {
+                        question: "What agricultural practice would you like to adopt?",
+                        options: ["Conservation agriculture", "Organic farming", "Agroforestry", "Hydroponics", "Livestock integration", "Not interested"]
+                    },
+                    {
+                        question: "How do climate patterns affect your farming decisions?",
+                        options: ["Major influence", "Some influence", "Little influence", "No influence", "Not applicable"]
+                    },
+                    {
+                        question: "What is the role of women in agriculture in your community?",
+                        options: ["Primary role", "Significant role", "Limited role", "No role", "Not sure"]
+                    },
+                    {
+                        question: "How has the cost of farm inputs affected your production?",
+                        options: ["Severe impact", "Moderate impact", "Minor impact", "No impact", "Not applicable"]
+                    },
+                    {
+                        question: "What is the future of agriculture in Kenya?",
+                        options: ["Very promising", "Somewhat promising", "Uncertain", "Not promising", "Very concerning"]
+                    }
+                ]
+            },
+            {
+                title: "Transportation and Mobility",
+                reward: 270,
+                description: "Share your experiences with transportation systems in Kenya",
+                timeEstimate: "12-15 minutes",
+                questions: [
+                    {
+                        question: "What is your primary mode of transportation?",
+                        options: ["Walking", "Matatu", "Personal vehicle", "Boda boda", "Taxi/ride-hailing", "Public bus", "Bicycle"]
+                    },
+                    {
+                        question: "How much time do you spend commuting daily?",
+                        options: ["Less than 30 minutes", "30-60 minutes", "1-2 hours", "2-3 hours", "More than 3 hours"]
+                    },
+                    {
+                        question: "What is the biggest transportation challenge you face?",
+                        options: ["Cost", "Time", "Safety", "Reliability", "Comfort", "Accessibility"]
+                    },
+                    {
+                        question: "How has transportation improved in your area in the last 5 years?",
+                        options: ["Significant improvement", "Some improvement", "No change", "Worsened", "Not sure"]
+                    },
+                    {
+                        question: "What transportation safety concern worries you most?",
+                        options: ["Road accidents", "Theft/harassment", "Poor vehicle condition", "Reckless driving", "Poor road conditions", "None"]
+                    },
+                    {
+                        question: "How often do you use ride-hailing services like Uber/Bolt?",
+                        options: ["Daily", "Weekly", "Monthly", "Rarely", "Never"]
+                    },
+                    {
+                        question: "What would most improve transportation in your area?",
+                        options: ["Better roads", "More reliable public transport", "Lower costs", "Improved safety", "Traffic management", "All of the above"]
+                    },
+                    {
+                        question: "How has the Standard Gauge Railway (SGR) affected travel?",
+                        options: ["Significant improvement", "Some improvement", "No impact", "Negative impact", "Not applicable to my routes"]
+                    },
+                    {
+                        question: "What is your opinion on matatu transportation?",
+                        options: ["Satisfied", "Somewhat satisfied", "Neutral", "Somewhat dissatisfied", "Very dissatisfied"]
+                    },
+                    {
+                        question: "How do transportation costs affect your daily budget?",
+                        options: ["Significant impact", "Moderate impact", "Minor impact", "No impact", "Not applicable"]
+                    },
+                    {
+                        question: "What factors influence your choice of transportation?",
+                        options: ["Cost", "Time", "Safety", "Comfort", "Availability", "All of the above"]
+                    },
+                    {
+                        question: "How has mobile technology changed transportation?",
+                        options: ["Significant positive change", "Some positive change", "No change", "Negative change", "Not applicable"]
+                    },
+                    {
+                        question: "What is your experience with long-distance travel in Kenya?",
+                        options: ["Generally good", "Mixed experience", "Generally poor", "No experience", "Prefer not to travel long distances"]
+                    },
+                    {
+                        question: "How accessible is transportation for people with disabilities?",
+                        options: ["Very accessible", "Somewhat accessible", "Not very accessible", "Not accessible at all", "Not sure"]
+                    },
+                    {
+                        question: "What transportation innovation would benefit you most?",
+                        options: ["Electric vehicles", "Improved public transit", "Better traffic management", "Ride-sharing apps", "Bicycle lanes", "All of the above"]
+                    },
+                    {
+                        question: "How does traffic congestion affect your daily life?",
+                        options: ["Major disruption", "Moderate disruption", "Minor disruption", "No disruption", "Not applicable"]
+                    },
+                    {
+                        question: "What is your preferred payment method for transportation?",
+                        options: ["Cash", "Mobile money", "Transport cards", "Bank cards", "Prepaid tickets"]
+                    },
+                    {
+                        question: "How safe do you feel using public transportation at night?",
+                        options: ["Very safe", "Somewhat safe", "Neutral", "Somewhat unsafe", "Very unsafe", "I avoid it at night"]
+                    },
+                    {
+                        question: "What role should government play in transportation?",
+                        options: ["Regulation only", "Infrastructure development", "Subsidies", "Direct service provision", "Public-private partnerships", "All of the above"]
+                    },
+                    {
+                        question: "How has transportation affected your access to opportunities?",
+                        options: ["Significant positive impact", "Some positive impact", "No impact", "Negative impact", "Not sure"]
+                    }
+                ]
+            },
+            {
+                title: "Energy Access and Usage",
+                reward: 300,
+                description: "Share your experiences with energy sources and consumption in Kenya",
+                timeEstimate: "14-17 minutes",
+                questions: [
+                    {
+                        question: "What is your primary source of lighting?",
+                        options: ["Electricity grid", "Solar power", "Kerosene", "Battery-powered lights", "Generator", "Other"]
+                    },
+                    {
+                        question: "How reliable is your electricity supply?",
+                        options: ["Very reliable", "Somewhat reliable", "Unreliable", "Very unreliable", "No electricity access"]
+                    },
+                    {
+                        question: "What is your main cooking fuel?",
+                        options: ["Electricity", "LPG gas", "Charcoal", "Firewood", "Kerosene", "Biogas"]
+                    },
+                    {
+                        question: "How has the Last Mile Connectivity Program affected you?",
+                        options: ["Positive impact", "Some positive impact", "No impact", "Negative impact", "Not familiar with it"]
+                    },
+                    {
+                        question: "What is the biggest energy challenge in your household?",
+                        options: ["Cost", "Reliability", "Access", "Safety", "No challenges"]
+                    },
+                    {
+                        question: "How do power outages affect your daily activities?",
+                        options: ["Major disruption", "Moderate disruption", "Minor disruption", "No disruption", "Not applicable"]
+                    },
+                    {
+                        question: "What renewable energy sources have you used?",
+                        options: ["Solar", "Wind", "Biogas", "None", "Not sure"]
+                    },
+                    {
+                        question: "How much do you spend on energy monthly?",
+                        options: ["Less than KES 500", "KES 500-1000", "KES 1000-2000", "KES 2000-5000", "More than KES 5000", "Not sure"]
+                    },
+                    {
+                        question: "What would make you switch to cleaner energy sources?",
+                        options: ["Lower cost", "Better availability", "Government incentives", "Environmental concerns", "Already using clean energy", "Not interested"]
+                    },
+                    {
+                        question: "How important is energy access for development?",
+                        options: ["Extremely important", "Very important", "Somewhat important", "Not very important", "Not important at all"]
+                    },
+                    {
+                        question: "What energy-saving practices do you follow?",
+                        options: ["Energy-efficient bulbs", "Unplugging devices", "Using natural light", "Solar charging", "None", "All of the above"]
+                    },
+                    {
+                        question: "How has energy access changed in your community?",
+                        options: ["Significant improvement", "Some improvement", "No change", "Worsened", "Not sure"]
+                    },
+                    {
+                        question: "What prevents wider adoption of solar energy?",
+                        options: ["High initial cost", "Lack of awareness", "Maintenance issues", "Limited functionality", "Nothing", "Not applicable"]
+                    },
+                    {
+                        question: "How does energy cost affect your household budget?",
+                        options: ["Significant impact", "Moderate impact", "Minor impact", "No impact", "Not applicable"]
+                    },
+                    {
+                        question: "What is your opinion on Kenya's energy policy?",
+                        options: ["Very positive", "Somewhat positive", "Neutral", "Somewhat negative", "Very negative", "Not familiar with it"]
+                    },
+                    {
+                        question: "How do you charge your mobile phone?",
+                        options: ["Home electricity", "Solar charger", "Work/school", "Charging businesses", "Power bank", "Multiple methods"]
+                    },
+                    {
+                        question: "What energy source do you see as most promising for Kenya?",
+                        options: ["Solar", "Wind", "Geothermal", "Hydroelectric", "Natural gas", "Nuclear"]
+                    },
+                    {
+                        question: "How has energy access impacted your quality of life?",
+                        options: ["Significant positive impact", "Some positive impact", "No impact", "Negative impact", "Not sure"]
+                    },
+                    {
+                        question: "What energy innovation would benefit you most?",
+                        options: ["More reliable grid", "Affordable solar", "Energy-efficient appliances", "Smart meters", "All of the above"]
+                    },
+                    {
+                        question: "How concerned are you about energy-related environmental issues?",
+                        options: ["Very concerned", "Somewhat concerned", "Neutral", "Not very concerned", "Not concerned at all"]
+                    }
+                ]
+            },
+            {
+                title: "Housing and Urban Development",
+                reward: 320,
+                description: "Share your experiences and opinions on housing in Kenya",
+                timeEstimate: "16-19 minutes",
+                questions: [
+                    {
+                        question: "What type of housing do you live in?",
+                        options: ["Own house", "Rented apartment", "Family house", "Employer-provided", "Informal settlement", "Other"]
+                    },
+                    {
+                        question: "How satisfied are you with your current housing?",
+                        options: ["Very satisfied", "Satisfied", "Neutral", "Dissatisfied", "Very dissatisfied"]
+                    },
+                    {
+                        question: "What is the biggest housing challenge you face?",
+                        options: ["Cost", "Space", "Location", "Quality", "Security", "No challenges"]
+                    },
+                    {
+                        question: "How much do you spend on housing monthly?",
+                        options: ["Less than KES 5,000", "KES 5,000-10,000", "KES 10,000-20,000", "KES 20,000-50,000", "More than KES 50,000", "Not applicable"]
+                    },
+                    {
+                        question: "What amenities does your housing have?",
+                        options: ["Running water", "Electricity", "Internet", "Sanitation", "All basic amenities", "Limited amenities"]
+                    },
+                    {
+                        question: "How has urbanization affected housing in your area?",
+                        options: ["Positive impact", "Mixed impact", "Negative impact", "No impact", "Not sure"]
+                    },
+                    {
+                        question: "What would improve housing in your community?",
+                        options: ["Affordable housing", "Better infrastructure", "Security", "Planning regulations", "All of the above"]
+                    },
+                    {
+                        question: "How accessible is affordable housing in your area?",
+                        options: ["Very accessible", "Somewhat accessible", "Not very accessible", "Not accessible at all"]
+                    },
+                    {
+                        question: "What is your experience with the affordable housing program?",
+                        options: ["Positive", "Neutral", "Negative", "Not familiar with it", "Not applicable"]
+                    },
+                    {
+                        question: "How important is home ownership to you?",
+                        options: ["Extremely important", "Very important", "Somewhat important", "Not very important", "Not important at all"]
+                    },
+                    {
+                        question: "What factors influence your choice of housing?",
+                        options: ["Cost", "Location", "Size", "Security", "Amenities", "All of the above"]
+                    },
+                    {
+                        question: "How has the cost of housing changed in recent years?",
+                        options: ["Significant increase", "Moderate increase", "No change", "Decrease", "Not sure"]
+                    },
+                    {
+                        question: "What is the role of government in housing?",
+                        options: ["Provide affordable housing", "Regulate developers", "Provide infrastructure", "All of the above", "Limited role"]
+                    },
+                    {
+                        question: "How does your housing situation affect your daily life?",
+                        options: ["Positive impact", "Neutral impact", "Negative impact", "Not sure"]
+                    },
+                    {
+                        question: "What housing type would you prefer?",
+                        options: ["Apartment", "Standalone house", "Gated community", "Rural homestead", "Not sure"]
+                    },
+                    {
+                        question: "How does housing cost affect your financial planning?",
+                        options: ["Major consideration", "Some consideration", "Minor consideration", "No consideration", "Not applicable"]
+                    },
+                    {
+                        question: "What is your opinion on informal settlements?",
+                        options: ["Should be upgraded", "Should be relocated", "Should be formalized", "Not sure", "No opinion"]
+                    },
+                    {
+                        question: "How has devolution affected housing development?",
+                        options: ["Positive impact", "Mixed impact", "Negative impact", "No impact", "Not sure"]
+                    },
+                    {
+                        question: "What is the future of housing in Kenya?",
+                        options: ["Promising", "Uncertain", "Concerning", "Very concerning", "Not sure"]
+                    },
+                    {
+                        question: "How does your housing compare to your parents' generation?",
+                        options: ["Better", "Similar", "Worse", "Not sure", "Not applicable"]
+                    }
+                ]
+            },
+            {
+                title: "Environmental Conservation",
+                reward: 280,
+                description: "Share your perspectives on environmental issues and conservation in Kenya",
+                timeEstimate: "15-18 minutes",
+                questions: [
+                    {
+                        question: "How concerned are you about environmental issues in Kenya?",
+                        options: ["Very concerned", "Somewhat concerned", "Neutral", "Not very concerned", "Not concerned at all"]
+                    },
+                    {
+                        question: "What environmental issue worries you most?",
+                        options: ["Deforestation", "Pollution", "Climate change", "Water scarcity", "Loss of biodiversity", "All of the above"]
+                    },
+                    {
+                        question: "How do you typically dispose of waste?",
+                        options: ["Official collection", "Burning", "Dumping", "Recycling", "Composting", "Combination of methods"]
+                    },
+                    {
+                        question: "What conservation practices do you follow?",
+                        options: ["Tree planting", "Water conservation", "Energy saving", "Waste reduction", "None", "All of the above"]
+                    },
+                    {
+                        question: "How has climate change affected your community?",
+                        options: ["Severe impact", "Moderate impact", "Minor impact", "No impact", "Not sure"]
+                    },
+                    {
+                        question: "What is your opinion on plastic bag ban?",
+                        options: ["Very positive", "Somewhat positive", "Neutral", "Somewhat negative", "Very negative"]
+                    },
+                    {
+                        question: "How accessible is clean water in your area?",
+                        options: ["Very accessible", "Somewhat accessible", "Not very accessible", "Not accessible at all"]
+                    },
+                    {
+                        question: "What would most improve environmental conservation?",
+                        options: ["Public education", "Government regulation", "Community initiatives", "Technology solutions", "All of the above"]
+                    },
+                    {
+                        question: "How do you typically travel to reduce environmental impact?",
+                        options: ["Walking", "Public transport", "Bicycle", "Personal vehicle", "Not applicable", "I don't consider environmental impact"]
+                    },
+                    {
+                        question: "What is your experience with environmental education?",
+                        options: ["Extensive", "Some", "Limited", "None", "Not sure"]
+                    },
+                    {
+                        question: "How important are national parks and reserves?",
+                        options: ["Extremely important", "Very important", "Somewhat important", "Not very important", "Not important at all"]
+                    },
+                    {
+                        question: "What prevents you from practicing more conservation?",
+                        options: ["Cost", "Inconvenience", "Lack of awareness", "No prevention", "I already do enough"]
+                    },
+                    {
+                        question: "How has environmental degradation affected your life?",
+                        options: ["Significant impact", "Moderate impact", "Minor impact", "No impact", "Not sure"]
+                    },
+                    {
+                        question: "What is the role of communities in conservation?",
+                        options: ["Primary role", "Important role", "Limited role", "No role", "Not sure"]
+                    },
+                    {
+                        question: "How effective are environmental laws in Kenya?",
+                        options: ["Very effective", "Somewhat effective", "Not very effective", "Not effective at all", "Not sure"]
+                    },
+                    {
+                        question: "What conservation success story inspires you?",
+                        options: ["Wangari Maathai's work", "Wildlife conservation", "Forest restoration", "Clean energy adoption", "None", "Not familiar with any"]
+                    },
+                    {
+                        question: "How do you typically use water?",
+                        options: ["Consciously conserve", "Moderate use", "Free use", "Limited access", "Not sure"]
+                    },
+                    {
+                        question: "What environmental action would you support?",
+                        options: ["Tree planting", "Clean-up exercises", "Policy advocacy", "Education campaigns", "All of the above", "None"]
+                    },
+                    {
+                        question: "How has urbanization affected the environment?",
+                        options: ["Negative impact", "Mixed impact", "Positive impact", "No impact", "Not sure"]
+                    },
+                    {
+                        question: "What is the future of Kenya's environment?",
+                        options: ["Promising", "Uncertain", "Concerning", "Very concerning", "Not sure"]
+                    }
+                ]
+            }
+        ];
+        
+        let currentSurveyId = 0;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        
+        function loadSurveyQuestions(surveyId) {
+            const surveyQuestionsContainer = document.getElementById('survey-questions');
+            surveyQuestionsContainer.innerHTML = '';
+            
+            const survey = surveys[surveyId];
+            
+            if (currentQuestionIndex < survey.questions.length) {
+                const question = survey.questions[currentQuestionIndex];
+                
+                const questionElement = document.createElement('div');
+                questionElement.className = 'survey-question';
+                questionElement.innerHTML = `
+                    <p>${question.question}</p>
+                    <div class="survey-options">
+                        ${question.options.map((option, index) => `
+                            <div class="survey-option">
+                                <input type="radio" id="q${currentQuestionIndex}-option-${index}" name="q${currentQuestionIndex}" value="${index}" required>
+                                <label for="q${currentQuestionIndex}-option-${index}">${option}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                surveyQuestionsContainer.appendChild(questionElement);
+                
+                document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+                document.getElementById('total-questions').textContent = survey.questions.length;
+                
+                // Show appropriate buttons
+                document.getElementById('next-question-btn').style.display = 'block';
+                document.getElementById('submit-survey-btn').style.display = 'none';
+                
+                if (currentQuestionIndex === survey.questions.length - 1) {
+                    document.getElementById('next-question-btn').style.display = 'none';
+                    document.getElementById('submit-survey-btn').style.display = 'block';
+                }
+            }
+        }
+        
+        document.getElementById('next-question-btn').addEventListener('click', function() {
+            // Save user's answer
+            const selectedOption = document.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+            if (!selectedOption) {
+                alert('Please select an answer before proceeding.');
+                return;
+            }
+            
+            userAnswers[currentQuestionIndex] = parseInt(selectedOption.value);
+            currentQuestionIndex++;
+            loadSurveyQuestions(currentSurveyId);
+        });
+        
+        document.getElementById('submit-survey-btn').addEventListener('click', function() {
+            // Save user's answer for the last question
+            const selectedOption = document.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+            if (!selectedOption) {
+                alert('Please select an answer before submitting.');
+                return;
+            }
+            
+            userAnswers[currentQuestionIndex] = parseInt(selectedOption.value);
+            
+            // All answers are correct (opinion-based)
+            // Calculate earnings - always full amount for completing the survey
+            const survey = surveys[currentSurveyId];
+            let earnings = survey.reward;
+            
+            // Update account balance
+            const accountBalance = document.getElementById('account-balance');
+            const currentBalance = parseInt(accountBalance.textContent.replace('KES ', '')) || 0;
+            accountBalance.textContent = `KES ${currentBalance + earnings}`;
+            
+            // Update total money in
+            const totalMoneyIn = document.getElementById('total-money-in');
+            const currentTotal = parseInt(totalMoneyIn.textContent.replace('KES ', '')) || 0;
+            totalMoneyIn.textContent = `KES ${currentTotal + earnings}`;
+            
+            // Mark survey as completed
+            if (extraSurveysAvailable > 0) {
+                extraSurveysAvailable--;
+            } else {
+                userSurveysCompleted[currentSurveyId] = true;
+            }
+            
+            updateSurveyStatus();
+            
+            alert(`Survey completed successfully! You earned KES ${earnings}. All opinion answers are considered correct.`);
+            surveyModal.style.display = 'none';
+            
+            // Reset for next survey
+            currentQuestionIndex = 0;
+            userAnswers = [];
+        });
+        
+        // Initialize
+        updateSurveyStatus();
+    </script>
+</body>
+</html>
